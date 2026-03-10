@@ -1,0 +1,682 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R. K. Desai's Buffalo Farm – Premium Indian Buffalo Stables</title>
+    <meta name="description" content="Buy healthy buffaloes, pure dairy products, and breeding services online. Ethical buffalo farming with nationwide delivery across India.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2d5016;
+            --secondary: #f97316;
+            --accent: #fbbf24;
+            --dark: #1a1a1a;
+            --light: #f8f5f0;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--white);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a3a0d 100%);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(29, 53, 16, 0.8), rgba(29, 53, 16, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%234a7c2c" width="1200" height="600"/><path fill="%233a6020" opacity="0.3" d="M0 300 Q300 200 600 300 T1200 300 V600 H0 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 8rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-alt {
+            background: var(--light);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .intro-text {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Products/Services Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), #4a7c2c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .product-content {
+            padding: 1.5rem;
+        }
+
+        .product-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-card ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .product-card li {
+            margin: 0.5rem 0;
+            color: #555;
+        }
+
+        /* How It Works */
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 2rem 1rem;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a3a0d 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .cta-section h2 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            margin: 0.5rem 0;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-badges {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Trust Indicators */
+        .trust-bar {
+            background: var(--accent);
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        /* Mission Section */
+        .mission-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .mission-item {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .mission-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🐃 R. K. Desai's Buffalo Farm</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Trust Bar -->
+    <div class="trust-bar">
+        ✓ Veterinary Certified | ✓ Nationwide Delivery | ✓ 100% Authentic Indian Breeds
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>R. K. Desai's Buffalo Farm – Quality You Can Trust</h1>
+        <p>Healthy buffaloes, ethical breeding, and farm-fresh dairy solutions — directly from our stables to your doorstep.</p>
+        <div class="cta-buttons">
+            <a href="#products" class="btn btn-primary">Buy Buffaloes</a>
+            <a href="#products" class="btn btn-secondary">Shop Dairy</a>
+            <a href="#products" class="btn btn-secondary">Book Services</a>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section>
+        <div class="container">
+            <h2>Welcome to Our Stables</h2>
+            <p class="intro-text">
+                We are a modern Indian buffalo stables enterprise combining <strong>traditional animal care</strong> with <strong>modern farming practices</strong>. Our e-commerce platform allows customers to purchase buffaloes, dairy products, and farm services online with complete transparency. From farmers to families, we serve everyone who values quality livestock and authentic Indian dairy.
+            </p>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section-alt">
+        <div class="container">
+            <h2>Why Choose Our Buffalo Stables</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🐃</div>
+                    <img src="https://www.indiamart.com/proddetail/high-quality-murrah-buffalo-2853330488655.html" alt="">
+                    <h3>Healthy, Well-Maintained Buffaloes</h3>
+                    <p>Every buffalo is raised with care, regular health monitoring, and expert veterinary attention.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌾</div>
+                    <h3>Natural Feed & Ethical Care</h3>
+                    <p>We use balanced, natural feed and maintain stress-free environments for all our animals.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🇮🇳</div>
+                    <h3>Indian Breeds & Certified Farms</h3>
+                    <p>Murrah, Jaffarabadi, Mehsana and other premium Indian breeds from certified facilities.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Safe Transport & Nationwide Delivery</h3>
+                    <p>Professional livestock transportation ensuring safety and comfort across India.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Veterinary-Checked & Verified</h3>
+                    <p>Complete health records, age verification, and productivity documentation provided.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products & Services -->
+    <section id="products">
+        <div class="container">
+            <h2>Our Products & Services</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">🐃</div>
+                    
+                    <div class="product-content">
+                        <h3>Live Buffalo Sales</h3>
+                        <p>Buy healthy, high-yield buffaloes online.</p>
+                        <ul>
+                            <li>Murrah, Jaffarabadi, Mehsana & other breeds</li>
+                            <li>Milk-yield verified</li>
+                            <li>Age, weight & health records available</li>
+                        </ul>
+                        <p><strong>Ideal for dairy farms and breeders</strong></p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🥛</div>
+                    <div class="product-content">
+                        <h3>Dairy Products</h3>
+                        <p>Farm-fresh buffalo dairy products straight from our stables.</p>
+                        <ul>
+                            <li>Pure buffalo milk</li>
+                            <li>Desi ghee</li>
+                            <li>Paneer, curd, butter</li>
+                        </ul>
+                        <p><strong>No middlemen. No adulteration. Just purity.</strong></p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🧬</div>
+                    <div class="product-content">
+                        <h3>Breeding & Semen Services</h3>
+                        <p>High-quality breeding services to improve herd productivity.</p>
+                        <ul>
+                            <li>Certified semen</li>
+                            <li>Breeding guidance</li>
+                            <li>Veterinary support</li>
+                        </ul>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Animal Care -->
+    <section class="section-alt">
+        <div class="container">
+            <h2>Animal Care & Quality Assurance</h2>
+            <p class="intro-text">
+                We believe <strong>healthy animals mean better dairy and better livelihoods</strong>.
+            </p>
+            <div class="features">
+                <div class="feature-card">
+                    <h3>Regular Veterinary Health Checks</h3>
+                    <p>Professional veterinary monitoring and preventive care protocols.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Balanced, Natural Feed</h3>
+                    <p>Nutritionally optimized diet with natural ingredients and supplements.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Clean and Spacious Stables</h3>
+                    <p>Hygienic facilities with proper ventilation and comfortable living spaces.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Stress-Free Animal Handling</h3>
+                    <p>Gentle care practices ensuring animal welfare and productivity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <p class="intro-text">
+                Founded with a vision to strengthen India's dairy and livestock ecosystem, our buffalo stables focus on <strong>animal welfare, farmer empowerment, and customer trust</strong>. We work closely with veterinarians, breeders, and dairy experts to ensure every buffalo raised at our stables meets the highest health and productivity standards.
+            </p>
+            
+            <h3 style="text-align: center; color: var(--primary); margin-top: 3rem; margin-bottom: 1.5rem; font-size: 2rem;">Our Mission</h3>
+            <div class="mission-items">
+                <div class="mission-item">
+                    <h3>Promote Ethical Buffalo Farming</h3>
+                    <p>Leading the way in sustainable and humane livestock practices across India.</p>
+                </div>
+                <div class="mission-item">
+                    <h3>Provide Healthy Livestock & Pure Dairy</h3>
+                    <p>Ensuring quality at every step from stable to customer.</p>
+                </div>
+                <div class="mission-item">
+                    <h3>Support Farmers</h3>
+                    <p>Empowering farmers with reliable breeding solutions and expert guidance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section-alt" id="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Browse Online</h3>
+                    <p>Explore buffaloes or products on our website</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>View Details</h3>
+                    <p>Check complete details & certifications</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Place Order</h3>
+                    <p>Order securely through our platform</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Delivery</h3>
+                    <p>Safe delivery or pickup arranged</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Support</h3>
+                    <p>Ongoing support available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Build Your Dairy Future with R. K. Desai's Buffalo Farm</h2>
+            <p>Start your journey with healthy livestock and honest service.</p>
+            <a href="#products" class="btn btn-primary" style="background: var(--accent); color: var(--dark);">Explore Our Stables Today</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#products">Buy Buffaloes</a></li>
+                    <li><a href="#products">Dairy Products</a></li>
+                    <li><a href="#products">Breeding Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Return Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#E1306C" viewBox="0 0 24 24">
+  <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm4.25 3.5a4.75 4.75 0 1 1 0 9.5 4.75 4.75 0 0 1 0-9.5zm0 2a2.75 2.75 0 1 0 0 5.5 2.75 2.75 0 0 0 0-5.5zm4.5-.88a1.13 1.13 0 1 1-2.26 0 1.13 1.13 0 0 1 2.26 0z"/>
+</svg>
+ buffalo_stables_18</p>
+                   <p><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#E1306C" viewBox="0 0 24 24">
+  <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm4.25 3.5a4.75 4.75 0 1 1 0 9.5 4.75 4.75 0 0 1 0-9.5zm0 2a2.75 2.75 0 1 0 0 5.5 2.75 2.75 0 0 0 0-5.5zm4.5-.88a1.13 1.13 0 1 1-2.26 0 1.13 1.13 0 0 1 2.26 0z"/>
+</svg>
+ rk_desai_9094</p>
+                <p>📞 +91 96381 84091</p>
+                <p>📍 <a href="https://maps.apple.com/?ll=24.191936,72.383539&q=R.K.%20Desai%20Buffalo%20Farm%20Chadotar&t=m" target="_blank" style="color: var(--accent); text-decoration: underline;">Chadotar, Palanpur, Gujarat, India</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Our Values</h3>
+                <div class="footer-badges">
+                    <div class="badge">🇮🇳 Proudly Indian</div>
+                </div>
+                <div class="footer-badges">
+                    <div class="badge">🐃 Ethical Farming</div>
+                </div>
+                <div class="footer-badges">
+                    <div class="badge">🔒 Secure Payments</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 R. K. Desai's Buffalo Farm. All rights reserved. | Committed to Quality, Care & Trust</p>
+        </div>
+    </footer>
+</body>
+</html>
